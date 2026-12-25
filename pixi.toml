@@ -1,0 +1,20 @@
+[workspace]
+authors = ["JapanColorado <japancolorado@duck.com>"]
+channels = ["conda-forge"]
+name = "sheet-packer"
+description = "Desktop app that fits selected parts of documents onto as few printed sheets as possible"
+license = "AGPL-3.0-only"
+license-file = "LICENSE"
+readme = "README.md"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+sheet-packer = "python -m sheet_packer"
+test = "python -m pytest -q"
+
+[dependencies]
+python = "3.12.*"
+pymupdf = ">=2.3,<3"
+pytest = ">=9.2.0,<10"
+pyside6 = ">=6.12.1,<7"
