@@ -7,6 +7,14 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 pixi=$(command -v pixi) || { echo "pixi was not found on PATH" >&2; exit 1; }
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 
+# pixi's environment has its own path baked in, and Qt won't start from a moved one.
+qt_conf="$root/.pixi/envs/default/bin/qt6.conf"
+if [ -f "$qt_conf" ] && ! grep -qxF "Prefix = $root/.pixi/envs/default" "$qt_conf"; then
+    echo "This folder has moved: rebuilding its pixi environment"
+    "$pixi" clean --manifest-path "$root/pixi.toml"
+fi
+"$pixi" install --locked --manifest-path "$root/pixi.toml"
+
 mkdir -p "$apps"
 cat > "$apps/sheet-packer.desktop" <<DESKTOP
 [Desktop Entry]

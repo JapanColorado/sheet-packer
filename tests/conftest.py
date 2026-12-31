@@ -4,7 +4,7 @@ import tempfile
 import pymupdf
 import pytest
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ["QT_QPA_PLATFORM"] = "offscreen"  # not setdefault: the desktop sets its own
 # Keep the tests away from the real settings and remembered boxes.
 _scratch = tempfile.mkdtemp(prefix="sheet-packer-tests-")
 os.environ["XDG_CONFIG_HOME"] = os.path.join(_scratch, "config")

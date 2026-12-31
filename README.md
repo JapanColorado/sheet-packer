@@ -15,7 +15,7 @@ pixi install
 ./packaging/install.sh
 ```
 
-`packaging/install.sh` adds a launcher for the current user. Run it again if the folder moves, because the launcher points at it.
+`packaging/install.sh` adds a launcher for the current user. Run it again if the folder moves: it points the launcher at the new place and rebuilds the pixi environment, which doesn't survive a move.
 
 ## Starting it
 
